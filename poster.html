@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Doppio poster — make.fun entry</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; min-height: 100vh; background: #241a33; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; font-family: Outfit, system-ui, sans-serif; }
+  canvas { width: min(92vw, 640px); height: auto; border-radius: 12px; box-shadow: 0 12px 48px rgba(0,0,0,.45); }
+  button { font: 700 16px Outfit, system-ui, sans-serif; color: #3B2C56; background: #F0664A; border: 0; border-radius: 999px; padding: 12px 28px; cursor: pointer; }
+  p { color: #cfc4dd; margin: 0; font-size: 14px; }
+</style>
+</head>
+<body>
+<canvas id="poster" width="1080" height="1080"></canvas>
+<button id="download">Download PNG</button>
+<p>1080 x 1080 &middot; Doppio poster for make.fun &middot; logo drawn from the official SVG in the bounty brief</p>
+<script>
+const c = document.getElementById('poster');
+const x = c.getContext('2d');
+const W = 1080, H = 1080;
+// Official Doppio logo (from the bounty brief), drawn on the dark
+// background, so every #3B2C56 in the SVG becomes #F3EEE9.
+function drawLogo(s, ox, oy) {
+  x.save();
+  x.translate(ox, oy);
+  x.scale(s, s);
+  // dark circle -> light on dark background
+  x.fillStyle = '#F3EEE9';
+  x.beginPath(); x.arc(42, 46, 26, 0, Math.PI * 2); x.fill();
+  // orange circle
+  x.fillStyle = '#F0664A';
+  x.beginPath(); x.arc(62, 58, 22, 0, Math.PI * 2); x.fill();
+  // peach overlap, clipped to the first circle
+  x.save();
+  x.beginPath(); x.arc(42, 46, 26, 0, Math.PI * 2); x.clip();
+  x.fillStyle = '#F4A47E';
+  x.beginPath(); x.arc(62, 58, 22, 0, Math.PI * 2); x.fill();
+  x.restore();
+  // wordmark: "Dop" + orange "p" + "io", Outfit 700, 50px
+  x.font = '700 50px Outfit, sans-serif';
+  x.textBaseline = 'alphabetic';
+  let tx = 100;
+  x.fillStyle = '#F3EEE9';
+  x.fillText('Dop', tx, 68); tx += x.measureText('Dop').width;
+  x.fillStyle = '#F0664A';
+  x.fillText('p', tx, 68); tx += x.measureText('p').width;
+  x.fillStyle = '#F3EEE9';
+  x.fillText('io', tx, 68);
+  x.restore();
+}
+function drawBackground() {
+  x.fillStyle = '#3B2C56';
+  x.fillRect(0, 0, W, H);
+  // soft glow, top right
+  let g = x.createRadialGradient(860, 140, 40, 860, 140, 620);
+  g.addColorStop(0, 'rgba(240,102,74,0.34)');
+  g.addColorStop(1, 'rgba(240,102,74,0)');
+  x.fillStyle = g;
+  x.fillRect(0, 0, W, H);
+  // soft glow, bottom left
+  g = x.createRadialGradient(180, 940, 40, 180, 940, 560);
+  g.addColorStop(0, 'rgba(244,164,126,0.26)');
+  g.addColorStop(1, 'rgba(244,164,126,0)');
+  x.fillStyle = g;
+  x.fillRect(0, 0, W, H);
+}
+// __PART2__
+</script>
+</body>
+</html>
