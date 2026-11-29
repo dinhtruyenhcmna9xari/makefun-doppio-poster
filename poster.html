@@ -65,7 +65,69 @@ function drawBackground() {
   x.fillStyle = g;
   x.fillRect(0, 0, W, H);
 }
-// __PART2__
+function drawText() {
+  x.textAlign = 'center';
+  // headline
+  x.fillStyle = '#F3EEE9';
+  x.font = '700 86px Outfit, sans-serif';
+  x.fillText('The meeting ends.', W / 2, 470);
+  x.fillText('Your notes are done.', W / 2, 566);
+  // orange rule
+  x.fillStyle = '#F0664A';
+  x.fillRect(W / 2 - 70, 606, 140, 6);
+  // sub
+  x.fillStyle = '#E9DEF2';
+  x.font = '500 34px Outfit, sans-serif';
+  x.fillText('Doppio listens, transcribes and summarises', W / 2, 680);
+  x.fillText('your meetings, classes and calls —', W / 2, 726);
+  x.fillStyle = '#F4A47E';
+  x.font = '700 34px Outfit, sans-serif';
+  x.fillText('in 60+ languages. No bot joins.', W / 2, 772);
+  // chips
+  const chips = ['60+ languages', 'No bot joins', 'Free to try'];
+  x.font = '500 28px Outfit, sans-serif';
+  const widths = chips.map(t => x.measureText(t).width + 44);
+  const gap = 18;
+  const total = widths.reduce((a, b) => a + b, 0) + gap * (chips.length - 1);
+  let cx = (W - total) / 2;
+  chips.forEach((t, i) => {
+    const w = widths[i];
+    x.fillStyle = 'rgba(243,238,233,0.12)';
+    x.beginPath(); x.roundRect(cx, 820, w, 56, 28); x.fill();
+    x.fillStyle = '#F3EEE9';
+    x.fillText(t, cx + w / 2, 856);
+    cx += w + gap;
+  });
+  // CTA pill
+  const cta = 'Try free: heydoppio.com/?ref=makefun';
+  x.font = '700 32px Outfit, sans-serif';
+  const cw = x.measureText(cta).width + 72;
+  x.fillStyle = '#F0664A';
+  x.beginPath(); x.roundRect((W - cw) / 2, 920, cw, 72, 36); x.fill();
+  x.fillStyle = '#3B2C56';
+  x.fillText(cta, W / 2, 966);
+  // footer
+  x.fillStyle = 'rgba(243,238,233,0.65)';
+  x.font = '500 24px Outfit, sans-serif';
+  x.fillText('@heydoppio', W / 2, 1036);
+  x.textAlign = 'left';
+}
+async function draw() {
+  try { await document.fonts.load('700 86px Outfit'); await document.fonts.load('700 50px Outfit'); await document.fonts.load('500 34px Outfit'); } catch (e) {}
+  drawBackground();
+  drawLogo(2.2, 177, 96);
+  drawText();
+}
+document.getElementById('download').addEventListener('click', () => {
+  c.toBlob(b => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(b);
+    a.download = 'doppio-poster.png';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  }, 'image/png');
+});
+draw();
 </script>
 </body>
 </html>
